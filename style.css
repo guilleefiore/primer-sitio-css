@@ -139,6 +139,7 @@ img {
 .hero__sub {
     margin: 0;
     text-align: center;
+    white-space: nowrap;
 }
 
 /* ocupa la columna 1fr y centra el texto */
