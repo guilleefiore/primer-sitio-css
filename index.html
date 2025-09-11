@@ -1,57 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title> Amazing.com </title>
-        <body>
-            <h4> amazing </h4>
-            <h5> Enviar a </h5>
-            <h4> Argentina</h4>
 
-            <form> 
-                <input> 
-                <button> Buscar </button>
-            </form>
+        <!-- Enlazo CSS externo -->
+         <link rel="stylesheet" href="style.css" />
 
-            <h3> Vender con Amazing </h3>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 
-            <button> Registrarse* </button>
-
-            <h1> Crea una cuenta de vendedro de Amazon </h1>
-            <img src="1.png" alt="">
-            
-            <!-- Botón Registrarse y al lado: -->
-            <p> Obtén un 10 % de devolución en tu primera venta de marca de $50 000. Más información </p>
-
-            <!-- Otra página -->
-            <h1> Más del 70 % de los vendedores de Amazon consiguen su primera venta en menos de 60 días. </h1>
-
-            <img src="2.png" alt="">
-
-            <h3> Incentivos para los nuevos vendedores </h3>
-            <h2> Empieza con $50 000 en incentivos </h2>
-            <p> ¿Todo listo para vender en Amazon? Como vendedor nuevo, puedes beneficiarte de una serie de incentivos.</p>
-
-            <!-- Lista de incentivos -->
-
-            <ul>
-                <li> 10 % de devolución en tu primera venta de marca de $50 000 y, a continuación, 5 % de devolución durante el primer año hasta que alcances $1 000 000 </li>
-                <li> $100 de descuento en envíos en la Red Logística de Amazon con el Programa Transportista asociado de Amazon </li>
-                <li> Almacenamiento gratis y devoluciones de clientes con el registro automático en el programa de nueva selección de Logística de Amazon </li>
-            </ul>       
-            
-            <!-- Link a otra página -->
-            <a href="https://sell.amazon.com/grow?initialSessionID=139-7128189-3166422&ld=AZUSSOA-sell&pageName=US%3AAZ%3ASOA-overview-sell"> Ir a Amazon Seller </a>
-
-            <table>
-                <tr> 
-                    <th> Más de $230 000 </th>
-                    <td> Promedio de ventas de vendedores de EE. UU. en 2022 </td>
-                    <th> Más del 60 % </th>
-                    <td> Porcentaje de ventas en Amazon procedentes de vendedores independientes, la mayoría de los cuales son pequeñas y medianas empresas </td>
-                    <th>  Más de 100 </th>
-                    <td> Países y regiones donde Amazon realiza envíos a los clientes </td>
-                </tr>
-            </table>
-            </body>
     </head>
+
+    <body>
+
+        <!-- NAV SUPERIOR -->
+         <header class="nav">
+            <h4 class="logo">amazing</h4>
+            <div class="shipto">Enviar a <strong>Argentina</strong></div>
+            
+            <form class="searchbar">
+                <input placeholder="Buscar en Amazing">
+                <button>🔍</button>
+            </form>
+        </header>
+
+        <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero__content">
+                <div class="hero__top">
+                    <h2>Vender con Amazing</h2>
+                    <p class="hero__sub">Obtén un <strong>10 % de devolución</strong> en tu primera venta de marca de <strong>$50 000</strong>. Más información</p>
+                </div>
+            
+                <h1 class="hero__title">Crea una cuenta de vendedor de Amazing</h1>
+            </div>
+
+            <div class="hero__media">
+                <img src="1.png" alt="">
+                <img src="2.png" alt="">
+            </div>
+            
+             <button class="btn btn--pill hero__cta">Registrarse*</button>
+        </section>
+
+
+        <section class="benefits container" >
+            <h2 class="benefits_headline"> Más del 70 % de los vendedores de Amazing consiguen su primera venta en menos de 60 días. </h2>
+            <h3 class="benefits_kicker"> Incentivos para los nuevos vendedores </h3>
+            <h2 class="benefits__title"> Empieza con $50 000 en incentivos</h2>
+            
+            <p class="benefits_intro"> ¿Todo listo para vender en Amazing? Como vendedor nuevo, puedes beneficiarte de una serie de incentivos.</p>
+
+             <!-- Lista de incentivos -->
+            <ul class="benefits_list">
+                <li> 10 % de devolución en tu primera venta de marca de $50 000 y, a continuación, 5 % de devolución durante el primer año hasta que alcances $1 000 000 </li>
+                <li> $100 de descuento en envíos en la Red Logística de Amazing con el Programa Transportista asociado de Amazing </li>
+                <li> Almacenamiento gratis y devoluciones de clientes con el registro automático en el programa de nueva selección de Logística de Amazing </li>
+            </ul>  
+
+            <!-- Link a otra página -->
+             <p> <a class="link-arrow" href="https://sell.amazon.com/grow?initialSessionID=139-7128189-3166422&ld=AZUSSOA-sell&pageName=US%3AAZ%3ASOA-overview-sell" target="_blank" rel="noopener"> Ir a Amazing Seller </a> </p>
+            <!-- KPIs en 3 columnas -->
+            <section class="kpis">
+                <article class="kpi">
+                    <div class="kpi__value">Más de $230 000</div>
+                    <div class="kpi__desc">Promedio de ventas de vendedores de EE. UU. en 2022</div>
+                </article>
+                <article class="kpi">
+                    <div class="kpi__value">Más del 60 %</div>
+                    <div class="kpi__desc">Porcentaje de ventas en Amazing de vendedores independientes (pymes)</div>
+                </article>
+                <article class="kpi">
+                    <div class="kpi__value">Más de 100</div>
+                    <div class="kpi__desc">Países y regiones donde Amazing realiza envíos</div>
+                </article>
+            </section>
+        </section>
+        </main>
+    </body>
 </html>

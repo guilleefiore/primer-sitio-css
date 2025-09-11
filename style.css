@@ -1,0 +1,320 @@
+/* =========================
+   Variables y base global
+   ========================= */
+:root{
+  /* Colores */
+  --nav-bg:#131921;
+  --search-btn:#f1b76c;
+  --cta:#ff6600;
+  --hero-bg:#f3f1ed;
+  --text:#1c1d1f;
+  --ink:#0f172a;
+  --muted:#475569;
+  --kpi-bg:#121921;
+  --kpi-sep:rgba(255,255,255,.14);
+
+  /* Tipos */
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"DM Serif Display",Georgia,serif;
+
+  /* Otros */
+  --shadow:0 10px 24px rgba(0,0,0,.18);
+  --radius:10px;
+  --pill:9999px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; margin:0; }
+
+body{
+  background:var(--hero-bg);
+  color:var(--text);
+  font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+img{ max-width:100%; display:block; }
+
+/* Utilidad contenedor */
+.container{ max-width:1100px; margin:0 auto; padding:0 16px; }
+
+/* =========================
+   NAV SUPERIOR
+   ========================= */
+.nav{
+  background:var(--nav-bg);
+  color:#fff;
+  padding:10px 16px;
+  display:flex; align-items:center; gap:16px;
+}
+.nav .logo{
+  font-weight:800; font-size:28px; letter-spacing:.3px; margin:0;
+}
+.nav .shipto{
+  opacity:.95; font-size:14px;
+}
+.nav .searchbar{
+  margin:0 auto;
+  display:flex; 
+  align-items:center;
+  height:44px; 
+  width:min(900px,100%);
+  background:#fff; 
+  border-radius:8px; 
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.nav .searchbar input{
+  flex:1; height:100%;
+  border:0; padding:0 14px; font-size:16px; outline:none;
+}
+.nav .searchbar button{
+  width:56px; height:100%;
+  border:0; background:var(--search-btn);
+  cursor:pointer; font-size:18px;
+}
+
+/* =========================
+   HERO
+   ========================= */
+.hero{
+  display:flex;
+  justify-content: space-between;
+  align-items:flex-end;
+  gap:40px;
+  background:var(--hero-bg);
+  padding:60px 40px;
+}
+
+/* Columna izquierda: texto */
+.hero__content{
+    flex: 1;
+    max-width: 600px;          /* evita que el h1 deforme el layout */
+}
+
+/* Línea superior: kicker | sub  (ya sin botón) */
+.hero__top{
+  display:grid;
+  grid-template-columns: max-content 1fr;
+  align-items:center;
+  gap:12px 16px;
+  width:100%;
+  justify-self:auto;
+}
+
+.hero__sub{
+  margin:0; font-size:18px; line-height:1.6;
+  white-space: nowrap;
+  text-align: center;
+  justify-self:center;
+}
+
+/* Título grande */
+.hero__title{
+  font-family:var(--font-display);
+  font-size:clamp(36px,6vw,72px);
+  line-height:1.05;
+  margin:0 0 16px;        
+}
+
+
+/* Columna derecha = imágenes */
+.hero__media {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* se alinean a la derecha */
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero__media img {
+  width: clamp(180px, 24vw, 300px);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* Botón del hero: va en la columna derecha, arriba a la derecha */
+.hero__cta{
+  grid-column: 2;            /* columna de la derecha */
+  grid-row: 1;               /* primera fila del hero */
+  justify-self: end;         /* pegado a la derecha */
+  align-self: start;
+  padding:18px 36px;         /* tamaño más grande */
+  font-size:18px;
+  background: var(--cta);    /* cambiá el color aquí si querés */
+}
+
+.btn{
+  background:var(--cta); color:#fff; border:0;
+  padding:20px 46px; border-radius:var(--radius);
+  font-size: 20px;
+  font-weight:700; box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.btn--pill{ border-radius:var(--pill); }
+
+/* =========================
+   BENEFICIOS
+   ========================= */
+.benefits{
+  background:var(--hero-bg);
+  padding:32px 0 48px;
+}
+
+.benefits_headline{
+  color:var(--ink); text-align:left;
+  font-size:clamp(28px, 5.8vw, 48px); line-height:1.12;
+  margin:0 0 8px;
+}
+
+.benefits_kicker{
+  margin:16px 0 6px;
+  color:var(--muted); font-weight:800; letter-spacing:.2px;
+  text-transform:none;
+}
+
+.benefits__title{
+  color:var(--ink);
+  font-size:clamp(26px, 4.5vw, 40px);
+  line-height:1.15; margin:0 0 12px;
+}
+
+.benefits_intro{
+  font-size:18px; line-height:1.6; color:var(--text); margin:0 0 16px;
+}
+
+/* Lista con checks */
+.benefits_list{
+  margin:14px 0 18px 0;
+  padding-left:0; list-style:none;
+}
+.benefits_list li{
+  position:relative; padding-left:28px; margin:10px 0;
+  font-size:18px; line-height:1.55; color:var(--text);
+}
+.benefits_list li::before{
+  content:"✔";
+  position:absolute; left:0; top:.1em;
+  font-weight:700; color:#0ea5e9;
+}
+
+/* Enlace con flecha */
+.link-arrow{
+  display:inline-block; margin-top:4px; font-weight:700;
+  color:#0ea5e9; text-decoration:none;
+}
+.link-arrow::after{ content:" →"; transition:transform .15s ease; }
+.link-arrow:hover::after{ transform:translateX(2px); }
+
+/* =========================
+   KPIs
+   ========================= */
+.kpis{
+  margin-top:28px;
+  background:var(--kpi-bg); color:#fff;
+  border-radius:12px; overflow:hidden; box-shadow:var(--shadow);
+  display:grid; grid-template-columns:repeat(3,1fr);
+}
+.kpi{ text-align:center; padding:36px 24px; }
+.kpi:not(:first-child){ border-left:1px solid var(--kpi-sep); }
+.kpi__value{
+  font-size:clamp(24px, 4.5vw, 40px);
+  font-weight:800; margin-bottom:6px;
+}
+.kpi__desc{
+  color:rgba(255,255,255,.9);
+  font-size:18px; line-height:1.6;
+  max-width:34ch; margin:0 auto;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+ /* =========================
+   Responsive (mobile-first)
+   ========================= */
+
+/* --- Móviles chicos (≤600px) --- */
+@media (max-width:600px){
+  .nav{ padding:8px 12px; gap:12px; }
+  .nav .searchbar{ height:38px; width:100%; max-width:none; }
+
+  .hero{
+    flex-direction:column;           /* apilar: texto arriba, imágenes abajo */
+    align-items:center;
+    text-align:center;
+    gap:20px;
+    padding:36px 16px;
+  }
+  .hero__content{ max-width:100%; }
+  .hero__top{
+    grid-template-columns:1fr;      /* apilo kicker y sub */
+    gap:6px;
+  }
+  .hero__sub{
+    white-space:normal;             /* permite cortar en 2+ líneas en mobile */
+    text-align:center;
+    justify-self:auto;
+  }
+  .hero__media{
+    justify-content:center;
+    gap:12px;
+  }
+  .hero__media img{
+    width:min(44vw,260px);
+  }
+  .hero__cta{                       /* si usás el botón del hero */
+    align-self:center;
+    padding:14px 24px;
+    font-size:16px;
+  }
+
+  .kpis{
+    grid-template-columns:1fr;      /* 1 columna */
+  }
+  .kpi{
+    padding:24px 18px;
+  }
+  .kpi:not(:first-child){
+    border-left:none;
+    border-top:1px solid var(--kpi-sep);
+  }
+}
+
+/* --- Tablets (≤900px) --- */
+@media (max-width:900px){
+  .hero{
+    flex-direction:column;           /* sigue apilado en tablet */
+    align-items:center;
+    text-align:center;
+    gap:24px;
+    padding:48px 20px;
+  }
+  .hero__content{ max-width:680px; }
+  .hero__media{ justify-content:center; }
+  .hero__media img{ width:min(42vw,300px); }
+}
+
+/* --- Laptops (≤1024px) --- */
+@media (max-width:1024px){
+  .hero{
+    gap:28px;
+    padding:56px 28px;
+  }
+  .hero__content{ max-width:560px; }
+  .hero__sub{ white-space:normal; } /* evita overflow de la frase larga */
+}
+
+/* --- Desktop amplio (≥1400px) --- */
+@media (min-width:1400px){
+  .hero{
+    padding:80px 56px;
+    gap:72px;
+  }
+  .hero__content{ max-width:680px; }
+  .hero__media{ gap:24px; }
+  .hero__media img{
+    width:clamp(220px, 22vw, 360px);
+  }
+}
